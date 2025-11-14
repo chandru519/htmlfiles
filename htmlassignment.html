@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NovaKart — Your Stylish E‑Commerce</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0f1220;
+      --card:#171a2b;
+      --muted:#9aa0b4;
+      --text:#e6e8ef;
+      --accent:#7b5cff;
+      --accent-2:#00d4ff;
+      --success:#3ccf4e;
+      --danger:#ff5c7a;
+      --warn:#f6c343;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% -10%, #1c2040 0%, var(--bg) 45%), radial-gradient(1000px 500px at 110% 10%, #0b1a28 0%, var(--bg) 55%);color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:100; backdrop-filter: blur(8px);
+      background: rgba(15,18,32,0.7); border-bottom:1px solid #20253a;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:0.5px;
+    }
+    .brand .logo{
+      width:36px; height:36px; border-radius:10px; background:
+      conic-gradient(from 200deg, var(--accent), var(--accent-2), #24c1b2, var(--accent));
+      box-shadow:0 0 24px rgba(123,92,255,0.35);
+    }
+    nav{
+      display:flex; align-items:center; justify-content:space-between; padding:16px 24px;
+    }
+    .nav-links{display:flex; gap:20px; align-items:center}
+    .nav-links a{padding:8px 12px; border-radius:10px; transition:.2s}
+    .nav-links a:hover{background:#1f2340}
+    .nav-actions{display:flex; gap:10px}
+    .btn{
+      padding:10px 14px; border-radius:10px; border:1px solid #2a2f4d; background:#14192b; color:var(--text);
+      cursor:pointer; transition:.2s; font-weight:600;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:#3b4270}
+    .btn.primary{background:linear-gradient(90deg, var(--accent), var(--accent-2)); border:0; color:#0b0e1e}
+    .btn.ghost{background:transparent; border:1px dashed #3b4270}
+    /* Hero */
+    .hero{
+      display:grid; grid-template-columns: 1.1fr 0.9fr; gap:28px; align-items:center; padding:32px 24px;
+    }
+    .hero h1{font-size:2.4rem; margin:0 0 10px}
+    .hero p{color:var(--muted); margin:0 0 18px}
+    .hero .card{
+      background:linear-gradient(180deg,#181c33 0%, #151833 100%); border:1px solid #22274a;
+      border-radius:16px; padding:16px; box-shadow:0 12px 40px rgba(0,0,0,0.25);
+    }
+    /* Grid cards */
+    .grid{display:grid; grid-template-columns: repeat(4, 1fr); gap:16px}
+    @media (max-width:960px){ .hero{grid-template-columns:1fr} .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:620px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background:var(--card); border:1px solid #22274a; border-radius:16px; padding:14px; position:relative;
+    }
+    .badge{
+      position:absolute; top:12px; left:12px; font-size:12px; background:#1c2040; color:#bfc4d9; padding:5px 8px; border-radius:999px; border:1px solid #2a2f4d;
+    }
+    .product-img{height:160px; border-radius:12px; background:linear-gradient(135deg,#1f2241,#162036); display:flex; align-items:center; justify-content:center; color:#a5b2ff; font-weight:700; letter-spacing:1px; object-fit:cover}
+    img.product-img{width:100%} 
+    .price{font-weight:700}
+    .row{display:flex; gap:10px; align-items:center; justify-content:space-between}
+    .muted{color:var(--muted)}
+    .pill{padding:6px 10px; border-radius:999px; background:#14192b; border:1px solid #2a2f4d}
+    .section-title{font-size:1.6rem; margin:22px 0 12px}
+    /* Forms */
+    form{display:grid; gap:10px}
+    label{font-size:14px; color:#bfc4d9}
+    input, select, textarea{
+      padding:10px 12px; border-radius:10px; border:1px solid #2a2f4d; background:#12162a; color:var(--text);
+    }
+    .error{font-size:12px; color:var(--danger); display:none}
+    .success{font-size:13px; color:var(--success); display:none}
+    /* Tabs */
+    .tabs{display:flex; gap:8px; margin:12px 0}
+    .tab{padding:8px 12px; border-radius:999px; border:1px solid #2a2f4d; background:#131730; cursor:pointer; font-weight:600}
+    .tab.active{background:linear-gradient(90deg,#1b2044,#111531); border-color:#3b4270}
+    /* Lists */
+    .list{display:grid; gap:10px}
+    .list-item{display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid #22274a; border-radius:12px; background:#151a33}
+    /* Footer */
+    footer{border-top:1px solid #20253a; margin-top:24px; padding:24px; color:#9aa0b4}
+    /* Modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:200}
+    .modal{width:min(520px,90vw); background:var(--card); border:1px solid #2a2f4d; border-radius:16px; padding:16px}
+    .modal header{position:static; background:transparent; border:0; padding:0}
+    .close{float:right; cursor:pointer; font-weight:700}
+    /* Chips */
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; background:#12162a; border:1px solid #2a2f4d; border-radius:999px; font-size:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <div class="brand">
+        <div class="logo"></div>
+        <a href="#"><span>NovaKart</span></a>
+      </div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#products">Product items</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact us</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn ghost" id="openLogin">Login</button>
+        <button class="btn primary" id="openRegister">Sign up</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div>
+        <h1>Discover, desire, delivered.</h1>
+        <p>Explore curated tech, fashion, and lifestyle picks. Smooth checkout, wishlists, reviews, and stellar support—wrapped in a gorgeous UI.</p>
+        <div class="row">
+          <div class="chip">Free shipping over ₹999</div>
+          <div class="chip">Secure payments</div>
+          <div class="chip">7‑day returns</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <strong>Quick actions</strong>
+          <div class="pill">Signed out</div>
+        </div>
+        <div class="tabs" style="margin-top:8px">
+          <button class="tab active" data-panel="ordersPanel">Orders</button>
+          <button class="tab" data-panel="wishlistPanel">Wishlist</button>
+          <button class="tab" data-panel="commentsPanel">Comments & Reviews</button>
+          <button class="tab" data-panel="carePanel">Customer care</button>
+          <button class="tab" data-panel="reportingPanel">Reporting</button>
+        </div>
+
+        <div id="ordersPanel">
+          <div class="list">
+            <div class="list-item">
+              <div>
+                <strong>#ORD-1001</strong> — Noise Buds VS104 Max
+                <div class="muted">Placed: 10 Nov, Status: Shipped</div>
+              </div>
+              <div>
+                <button class="btn">Track</button>
+                <button class="btn ghost">Invoice</button>
+              </div>
+            </div>
+            <div class="list-item">
+              <div>
+                <strong>#ORD-1000</strong> — Cotton Oversized Tee
+                <div class="muted">Placed: 02 Nov, Status: Delivered</div>
+              </div>
+              <div>
+                <button class="btn">Buy again</button>
+                <button class="btn ghost">Return</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="wishlistPanel" style="display:none">
+          <div class="list">
+            <div class="list-item">
+              <div>Logitech MX Master 3S — <span class="price">₹9,499</span></div>
+              <div>
+                <button class="btn">Add to cart</button>
+                <button class="btn ghost">Remove</button>
+              </div>
+            </div>
+            <div class="list-item">
+              <div>Kindle Paperwhite — <span class="price">₹12,999</span></div>
+              <div>
+                <button class="btn">Add to cart</button>
+                <button class="btn ghost">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="commentsPanel" style="display:none">
+          <form id="commentForm">
+            <div class="row">
+              <div style="flex:1">
+                <label>Product</label>
+                <select id="commentProduct">
+                  <option>Noise Buds VS104 Max</option>
+                  <option>Logitech MX Master 3S</option>
+                  <option>Kindle Paperwhite</option>
+                </select>
+              </div>
+              <div style="flex:1">
+                <label>Rating</label>
+                <select id="commentRating">
+                  <option value="5">5 — Excellent</option>
+                  <option value="4">4 — Good</option>
+                  <option value="3">3 — Average</option>
+                  <option value="2">2 — Poor</option>
+                  <option value="1">1 — Bad</option>
+                </select>
+              </div>
+            </div>
+            <label>Your review</label>
+            <textarea id="commentText" rows="3" placeholder="Share your experience…"></textarea>
+            <span class="error" id="commentError">⚠ Review must be at least 10 characters long.</span>
+            <span class="success" id="commentSuccess">Thanks! Your review has been submitted.</span>
+            <div class="row">
+              <button type="submit" class="btn primary">Submit review</button>
+              <button type="button" class="btn ghost" id="clearComment">Clear</button>
+            </div>
+          </form>
+          <div class="section-title">Recent reviews</div>
+          <div class="list" id="reviewsList">
+            <div class="list-item">
+              <div>
+                <strong>Riya</strong> — ★★★★☆
+                <div class="muted">Noise Buds VS104 Max: Great ANC for the price.</div>
+              </div>
+              <div class="pill">Verified purchase</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="carePanel" style="display:none">
+          <form id="careForm">
+            <div class="row">
+              <div style="flex:1">
+                <label>Issue category</label>
+                <select id="careCategory">
+                  <option value="order">Order & delivery</option>
+                  <option value="payment">Payment & refund</option>
+                  <option value="product">Product quality</option>
+                  <option value="account">Account & login</option>
+                </select>
+              </div>
+              <div style="flex:1">
+                <label>Priority</label>
+                <select id="carePriority">
+                  <option>Normal</option>
+                  <option>High</option>
+                </select>
+              </div>
+            </div>
+            <label>Describe your issue</label>
+            <textarea id="careText" rows="3" placeholder="Tell us what's going wrong…"></textarea>
+            <span class="error" id="careError">⚠ Please describe your issue in at least 15 characters.</span>
+            <span class="success" id="careSuccess">Ticket created! Our team will reach out soon.</span>
+            <div class="row">
+              <button type="submit" class="btn primary">Create ticket</button>
+              <button type="button" class="btn ghost" id="clearCare">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="reportingPanel" style="display:none">
+          <div class="list">
+            <div class="list-item">
+              <div>
+                <strong>Sales summary</strong>
+                <div class="muted">Today: ₹42,560 | This week: ₹3,12,700</div>
+              </div>
+              <button class="btn">Download CSV</button>
+            </div>
+            <div class="list-item">
+              <div>
+                <strong>Top categories</strong>
+                <div class="muted">Electronics, Fashion, Books</div>
+              </div>
+              <button class="btn ghost">View insights</button>
+            </div>
+            <div class="list-item">
+              <div>
+                <strong>Returns & refunds</strong>
+                <div class="muted">Rate: 3.4%</div>
+              </div>
+              <button class="btn">Export</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="section-title">Product items</div>
+      <div class="grid" id="productGrid">
+        <!-- Product card template examples -->
+        <div class="card">
+          <div class="badge">New</div>
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop" alt="Noise Buds VS104 Max" class="product-img">
+          <div style="margin-top:10px">
+            <strong>Noise Buds VS104 Max</strong>
+            <div class="muted">Bluetooth 5.3, ANC, 45h battery</div>
+            <div class="row" style="margin-top:8px">
+              <span class="price">₹2,499</span>
+              <div>
+                <button class="btn addCart" data-name="Noise Buds VS104 Max" data-price="2499">Add to cart</button>
+                <button class="btn ghost addWishlist" data-name="Noise Buds VS104 Max" data-price="2499">Wishlist</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge">Hot</div>
+          <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=300&h=200&fit=crop" alt="Logitech MX Master 3S" class="product-img">
+          <div style="margin-top:10px">
+            <strong>Logitech MX Master 3S</strong>
+            <div class="muted">Ergonomic, Quiet Clicks, 8K DPI</div>
+            <div class="row" style="margin-top:8px">
+              <span class="price">₹9,499</span>
+              <div>
+                <button class="btn addCart" data-name="Logitech MX Master 3S" data-price="9499">Add to cart</button>
+                <button class="btn ghost addWishlist" data-name="Logitech MX Master 3S" data-price="9499">Wishlist</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge">Premium</div>
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&h=200&fit=crop" alt="Dell XPS 13 Laptop" class="product-img">
+          <div style="margin-top:10px">
+            <strong>Dell XPS 13 Laptop</strong>
+            <div class="muted">Intel i7, 16GB RAM, 512GB SSD, 13.3" FHD</div>
+            <div class="row" style="margin-top:8px">
+              <span class="price">₹89,999</span>
+              <div>
+                <button class="btn addCart" data-name="Dell XPS 13 Laptop" data-price="89999">Add to cart</button>
+                <button class="btn ghost addWishlist" data-name="Dell XPS 13 Laptop" data-price="89999">Wishlist</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge">Trend</div>
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop" alt="Oversized Cotton Tee" class="product-img">
+          <div style="margin-top:10px">
+            <strong>Oversized Cotton Tee</strong>
+            <div class="muted">Soft-touch, 240 GSM, Unisex</div>
+            <div class="row" style="margin-top:8px">
+              <span class="price">₹799</span>
+              <div>
+                <button class="btn addCart" data-name="Oversized Cotton Tee" data-price="799">Add to cart</button>
+                <button class="btn ghost addWishlist" data-name="Oversized Cotton Tee" data-price="799">Wishlist</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px" class="row">
+        <div class="pill" id="cartStatus">Cart: 0 items</div>
+        <div class="pill" id="wishlistStatus">Wishlist: 2 items</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">About us</div>
+      <div class="card">
+        <p>NovaKart blends sleek design with smart commerce. We prioritize performance, accessibility, and customer joy—backed by secure payments and responsive support.</p>
+        <div class="row">
+          <div class="chip">Made in India</div>
+          <div class="chip">ISO 27001</div>
+          <div class="chip">PCI DSS</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">Contact us</div>
+      <div class="grid">
+        <div class="card">
+          <form id="contactForm">
+            <label>Name</label>
+            <input id="contactName" placeholder="Your name" />
+            <span class="error" id="contactNameErr">⚠ Please enter a valid name (minimum 2 characters).</span>
+
+            <label>Email</label>
+            <input id="contactEmail" placeholder="you@example.com" />
+            <span class="error" id="contactEmailErr">⚠ Please enter a valid email address.</span>
+
+            <label>Message</label>
+            <textarea id="contactMsg" rows="3" placeholder="How can we help?"></textarea>
+            <span class="error" id="contactMsgErr">⚠ Message must be at least 10 characters.</span>
+            <span class="success" id="contactSuccess">Thanks! We’ll reply within 24 hours.</span>
+
+            <div class="row" style="margin-top:8px">
+              <button type="submit" class="btn primary">Send</button>
+              <button type="button" class="btn ghost" id="contactClear">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <strong>Customer care</strong>
+          <p class="muted">Email support@novakart.in • Mon–Sat 9:00–18:00 IST</p>
+          <div class="list">
+            <div class="list-item"><div>FAQs</div><button class="btn">Open</button></div>
+            <div class="list-item"><div>Returns policy</div><button class="btn ghost">View</button></div>
+            <div class="list-item"><div>Warranty</div><button class="btn">Check</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="row">
+      <div>© 2025 NovaKart</div>
+      <div class="muted">Chennai • Secure • Fast</div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginBackdrop">
+    <div class="modal">
+      <header>
+        <span class="close" data-close="loginBackdrop">✕</span>
+        <h3>Login</h3>
+      </header>
+      <form id="loginForm" style="margin-top:10px">
+        <label>Email</label>
+        <input id="loginEmail" placeholder="you@example.com" />
+        <span class="error" id="loginEmailErr">⚠ Please enter a valid email address.</span>
+
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Your password" />
+        <span class="error" id="loginPasswordErr">⚠ Password must be at least 8 characters with a number.</span>
+
+        <div class="row" style="margin-top:8px">
+          <button type="submit" class="btn primary">Login</button>
+          <button type="button" class="btn ghost" data-close="loginBackdrop">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal-backdrop" id="registerBackdrop">
+    <div class="modal">
+      <header>
+        <span class="close" data-close="registerBackdrop">✕</span>
+        <h3>User registration</h3>
+      </header>
+      <form id="registerForm" style="margin-top:10px">
+        <label>Full name</label>
+        <input id="regName" placeholder="Your full name" />
+        <span class="error" id="regNameErr">⚠ Please enter a valid name (minimum 2 characters).</span>
+
+        <label>Email</label>
+        <input id="regEmail" placeholder="you@example.com" />
+        <span class="error" id="regEmailErr">⚠ Please enter a valid email address.</span>
+
+        <label>Mobile</label>
+        <input id="regMobile" placeholder="10-digit mobile (India)" />
+        <span class="error" id="regMobileErr">⚠ Please enter a valid 10-digit mobile number.</span>
+
+        <label>Password</label>
+        <input id="regPassword" type="password" placeholder="Min 8 chars, include number & symbol" />
+        <span class="error" id="regPasswordErr">⚠ Password must be 8+ characters with numbers and symbols.</span>
+
+        <label>Confirm password</label>
+        <input id="regConfirm" type="password" placeholder="Re-enter password" />
+        <span class="error" id="regConfirmErr">⚠ Passwords do not match. Please try again.</span>
+
+        <div class="row" style="margin-top:8px">
+          <button type="submit" class="btn primary">Create account</button>
+          <button type="button" class="btn ghost" data-close="registerBackdrop">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Helpers
+    const q = (sel) => document.querySelector(sel);
+    const qa = (sel) => Array.from(document.querySelectorAll(sel));
+    const show = (el) => el.style.display = "flex";
+    const hide = (el) => el.style.display = "none";
+    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const mobileOk = (v) => /^[6-9]\d{9}$/.test(v); // India mobiles start 6-9 and total 10 digits
+    const passOk = (v) => /^(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/.test(v);
+
+    // Tabs
+    qa(".tab").forEach(tab=>{
+      tab.addEventListener("click", ()=>{
+        qa(".tab").forEach(t=>t.classList.remove("active"));
+        tab.classList.add("active");
+        ["ordersPanel","wishlistPanel","commentsPanel","carePanel","reportingPanel"].forEach(id=>{
+          q("#"+id).style.display = (id === tab.dataset.panel) ? "block" : "none";
+        });
+      })
+    });
+
+    // Cart & Wishlist demo state
+    let cartItems = 0;
+    let wishlistItems = 2; // seeded from initial wishlist
+    qa(".addCart").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        cartItems++;
+        q("#cartStatus").textContent = "Cart: " + cartItems + " items";
+        btn.textContent = "Added ✓";
+        btn.disabled = true;
+        btn.classList.add("ghost");
+      });
+    });
+    qa(".addWishlist").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        wishlistItems++;
+        q("#wishlistStatus").textContent = "Wishlist: " + wishlistItems + " items";
+        btn.textContent = "Wishlisted ★";
+        btn.disabled = true;
+      });
+    });
+
+    // Comments & Reviews
+    q("#commentForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const text = q("#commentText").value.trim();
+      const err = q("#commentError"), ok = q("#commentSuccess");
+      if(text.length < 10){
+        err.style.display = "block"; ok.style.display = "none"; return;
+      }
+      err.style.display = "none"; ok.style.display = "block";
+      const name = "You";
+      const rating = q("#commentRating").value;
+      const product = q("#commentProduct").value;
+      const stars = "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(0, 5-rating);
+      const item = document.createElement("div");
+      item.className="list-item";
+      item.innerHTML = `
+        <div><strong>${name}</strong> — ${stars}
+          <div class="muted">${product}: ${text}</div>
+        </div>
+        <div class="pill">Just now</div>`;
+      q("#reviewsList").prepend(item);
+      q("#commentText").value = "";
+      setTimeout(()=> ok.style.display="none", 2500);
+    });
+    q("#clearComment").addEventListener("click", ()=>{
+      q("#commentText").value=""; q("#commentError").style.display="none"; q("#commentSuccess").style.display="none";
+    });
+
+    // Customer Care
+    q("#careForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const text = q("#careText").value.trim();
+      const err = q("#careError"), ok = q("#careSuccess");
+      if(text.length < 15){ err.style.display = "block"; ok.style.display="none"; return; }
+      err.style.display = "none"; ok.style.display="block";
+      q("#careText").value = "";
+      setTimeout(()=> ok.style.display="none", 2500);
+    });
+    q("#clearCare").addEventListener("click", ()=>{
+      q("#careText").value=""; q("#careError").style.display="none"; q("#careSuccess").style.display="none";
+    });
+
+    // Contact form validation
+    q("#contactForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const name = q("#contactName").value.trim();
+      const email = q("#contactEmail").value.trim();
+      const msg = q("#contactMsg").value.trim();
+      let ok = true;
+      if(name.length < 2){ q("#contactNameErr").style.display="block"; ok=false; } else q("#contactNameErr").style.display="none";
+      if(!emailOk(email)){ q("#contactEmailErr").style.display="block"; ok=false; } else q("#contactEmailErr").style.display="none";
+      if(msg.length < 10){ q("#contactMsgErr").style.display="block"; ok=false; } else q("#contactMsgErr").style.display="none";
+      if(ok){ q("#contactSuccess").style.display="block"; setTimeout(()=> q("#contactSuccess").style.display="none", 2500); q("#contactForm").reset(); }
+    });
+    q("#contactClear").addEventListener("click", ()=>{
+      q("#contactForm").reset();
+      ["#contactNameErr","#contactEmailErr","#contactMsgErr","#contactSuccess"].forEach(id=> q(id).style.display="none");
+    });
+
+    // Login modal & validation
+    q("#openLogin").addEventListener("click", ()=> show(q("#loginBackdrop")));
+    q("#openRegister").addEventListener("click", ()=> show(q("#registerBackdrop")));
+    qa("[data-close]").forEach(el=>{
+      el.addEventListener("click", ()=> hide(q("#"+el.dataset.close)));
+    });
+    qa(".modal-backdrop").forEach(b=>{
+      b.addEventListener("click", (e)=>{ if(e.target.classList.contains("modal-backdrop")) hide(b); });
+    });
+
+    q("#loginForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const email = q("#loginEmail").value.trim();
+      const pass = q("#loginPassword").value.trim();
+      let ok = true;
+      if(!emailOk(email)){ q("#loginEmailErr").style.display="block"; ok=false; } else q("#loginEmailErr").style.display="none";
+      if(!passOk(pass)){ q("#loginPasswordErr").style.display="block"; ok=false; } else q("#loginPasswordErr").style.display="none";
+      if(ok){ hide(q("#loginBackdrop")); alert("Login successful (demo)."); }
+    });
+
+    // Registration validation
+    q("#registerForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const name = q("#regName").value.trim();
+      const email = q("#regEmail").value.trim();
+      const mobile = q("#regMobile").value.trim();
+      const pass = q("#regPassword").value.trim();
+      const confirm = q("#regConfirm").value.trim();
+      let ok = true;
+
+      if(name.length < 2){ q("#regNameErr").style.display="block"; ok=false; } else q("#regNameErr").style.display="none";
+      if(!emailOk(email)){ q("#regEmailErr").style.display="block"; ok=false; } else q("#regEmailErr").style.display="none";
+      if(!mobileOk(mobile)){ q("#regMobileErr").style.display="block"; ok=false; } else q("#regMobileErr").style.display="none";
+      if(!passOk(pass)){ q("#regPasswordErr").style.display="block"; ok=false; } else q("#regPasswordErr").style.display="none";
+      if(pass !== confirm){ q("#regConfirmErr").style.display="block"; ok=false; } else q("#regConfirmErr").style.display="none";
+
+      if(ok){ hide(q("#registerBackdrop")); alert("Account created (demo)."); }
+    });
+  </script>
+</body>
+</html>
